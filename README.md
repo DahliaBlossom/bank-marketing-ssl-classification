@@ -144,13 +144,13 @@ The main findings are:
 
 ## How to Run
 
-Install the required Python packages:
+From the repository root, install the required Python packages:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-Place the dataset file at:
+Extract `bank-additional-full.csv` from `bank-additional.zip` in the [UCI Bank Marketing download](https://archive.ics.uci.edu/dataset/222/bank+marketing) and place it at:
 
 ```text
 data/bank-additional-full.csv
@@ -159,7 +159,7 @@ data/bank-additional-full.csv
 Run the experiment:
 
 ```bash
-python src/run_experiment.py
+python src/main.py
 ```
 
 The script will generate result files and figures under directories such as:
@@ -173,7 +173,7 @@ tables/
 ## Project Structure
 
 ```text
-bank-marketing-semi-supervised-learning/
+bank-marketing-ssl-classification/
 │
 ├── README.md
 ├── requirements.txt
@@ -209,6 +209,7 @@ pandas
 matplotlib
 scipy
 scikit-learn
+jinja2
 ```
 
 ## Notes

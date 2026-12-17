@@ -53,7 +53,7 @@ PSEUDO_THRESHOLD = 0.90
 SELF_TRAIN_THRESHOLD = 0.90
 SELF_TRAIN_MAX_ITER = 3
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parents[1]
 DATA_PATH = BASE_DIR / "data" / "bank-additional-full.csv"
 FIG_DIR = BASE_DIR / "figures"
 OUT_DIR = BASE_DIR / "outputs"
@@ -682,9 +682,7 @@ def orchestrate() -> None:
     print("Feature groups:", feature_groups, flush=True)
     save_config(df, feature_groups)
 
-    # Clean previous temporary files but keep directory structure.
-    for p in TEMP_DIR.glob("*.csv"):
-        p.unlink()
+    # Each worker overwrites its own outputs. Leave unrelated CSVs untouched.
 
     print("Running main split in a separate worker process...", flush=True)
     subprocess.run([
